@@ -3,7 +3,7 @@
 ## Descripción
 Este proyecto es una recreación del clásico juego arcade Galaga, implementada en JavaScript. Me inspiré para recrear este juego con el fin de aprender más sobre el desarrollo de videojuegos y traer un toque de nostalgia a la web. El juego se ha construido desde cero, utilizando su propio motor gráfico desarrollado en JavaScript. Este enfoque se adoptó para comprender mejor algunos de los sistemas fundamentales del desarrollo de videojuegos. El juego es muy similar al original y utiliza algunos de los mismos sprites visuales, pero no es una copia exacta.
 
-Puedes jugar [aquí](https://galaga.versel.app). Funciona en PC/móvil con Chrome, Firefox y Edge.
+Puedes jugar [aquí](https://galaga-zeta.vercel.app/). Funciona en PC/móvil con Chrome, Firefox y Edge.
 
 ## Tecnologías utilizadas
 - JavaScript
