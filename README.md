@@ -1,23 +1,24 @@
-# Galaga in JS
 
+# Galaga en JS
 
-## Description
-This project is a recreation of the classic arcade game Galaga, implemented in JavaScript. I was inspired to recreate this game to learn more about game development and to bring a piece of nostalgia to the web. The game has been constructed from the ground up, using its own game engine in developed in JavaScript. This approach was adopted to gain a deeper understanding of some of the fundamental systems in game development. The game is very similar to the original and uses some of the same visual sprites, but is not an exact copy. 
+## Descripción
+Este proyecto es una recreación del clásico juego arcade Galaga, implementada en JavaScript. Me inspiré para recrear este juego con el fin de aprender más sobre el desarrollo de videojuegos y traer un toque de nostalgia a la web. El juego se ha construido desde cero, utilizando su propio motor gráfico desarrollado en JavaScript. Este enfoque se adoptó para comprender mejor algunos de los sistemas fundamentales del desarrollo de videojuegos. El juego es muy similar al original y utiliza algunos de los mismos sprites visuales, pero no es una copia exacta.
 
-You can play the game [here](https://jwilliams219.github.io/galaga/). It works on PC/Mobile Chrome, Firefox, and Edge.
+Puedes jugar [aquí](https://galaga.versel.app). Funciona en PC/móvil con Chrome, Firefox y Edge.
 
-## Technologies Used
+## Tecnologías utilizadas
 - JavaScript
 - HTML5 Canvas
 
-## Development
-To run the game locally, follow these steps:
+## Desarrollo
+Para ejecutar el juego localmente, sigue estos pasos:
 
-1. Clone the project to your local machine.
-2. Open the `index.html` file in your browser.
+1. Clona el proyecto en tu ordenador.
 
-## Game Instructions
-On a keyboard, use the arrow keys to move your spaceship left and right, and the spacebar to shoot at the enemy spaceships. On mobile, there a slider to move your spaceship left and right, and a button to shoot at the enemy spaceships. The game ends when the player's spaceship is hit three times.
+2. Abre el archivo `index.html` en tu navegador.
 
-## Credits
-This recreation of the classic arcade game Galaga was created for educational purposes. I do not mean to infringe on any rights. Galaga was originally developed by Namco. All rights and credits for the original game concept and assets belong to Namco.
+## Instrucciones del juego
+En un teclado, usa las teclas de flecha para mover tu nave espacial a izquierda y derecha, y la barra espaciadora para disparar a las naves enemigas. En dispositivos móviles, hay un control deslizante para mover tu nave espacial a izquierda y derecha, y un botón para disparar a las naves enemigas. El juego termina cuando la nave del jugador recibe tres impactos.
+
+## Créditos
+Esta recreación del clásico juego arcade Galaga se creó con fines educativos. No pretendo infringir ningún derecho. Galaga fue desarrollado originalmente por Namco. Todos los derechos y créditos del concepto y los recursos del juego original pertenecen a Namco.

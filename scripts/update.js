@@ -11,7 +11,7 @@ function updateTime(elapsedTime, stats, fighter) {
     } else if (fighter.dead) {
         fighter.deadTimer -= elapsedTime;
         if (fighter.deadTimer < 0 && fighter.lives > 0) {
-            fighter.invulnerableTimer = 1000;
+            fighter.invulnerableTimer = 1500;
             fighter.dead = false;
         }
     }
@@ -92,7 +92,7 @@ function updateEnemy(elapsedTime, enemy, stats, enemies, torpedos, fighter) {
 
     // Update path
     if (enemy.path.length !== 0) {
-        let speed = elapsedTime * (1+(stats.stage.currentStage/30));
+        let speed = elapsedTime * (1+(stats.stage.currentStage/30)) * 0.8;
         if (enemy.diving) {
             speed /= 2;
         }
@@ -137,7 +137,7 @@ function updateEnemyFormation(elapsedTime, enemies) {
         enemies.formationSpriteCount = 500;
     }
     // Update the formation locations
-    let speed = elapsedTime / 30;
+    let speed = elapsedTime / 35;
     if (enemies.formationLeftRight > 0) {
         if (enemies.formationLeftRight % 2 === 0) {
             enemies.formationOffsetX += speed;
@@ -376,7 +376,7 @@ function checkEnemyCollision(torpedos, enemies, stats, particles, sound) {
 function loseLife(fighter) {
     fighter.lives--;
     fighter.dead = true;
-    fighter.deadTimer = 2000;
+    fighter.deadTimer = 3000;
 }
 
 function addScore(stats, enemy) {

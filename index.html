@@ -9,6 +9,10 @@
   </head>
   <body onload = "MyGame.game.initialize();" id="body">
     <img class="logo" src="images/Galaga_logo.svg" title="Galaga Logo">
+    <div id="control-bar">
+        <button id="pause-button" type="button">Pause</button>
+        <button id="fullscreen-button" type="button">Fullscreen</button>
+    </div>
     <div id = "game">
         <div id = "main-menu" class = "screen">
             <ul class = "menu">
@@ -19,6 +23,7 @@
             </ul>
         </div>
         <div id = "game-play" class = "screen">
+            <div id="pause-overlay">Paused</div>
             <canvas id = "id-canvas" class="canvas" width="1200" height="1600"></canvas>
         </div>
         <div id = "high-scores" class = "screen">
@@ -65,6 +70,104 @@
             objects: {},
             render: []
         };
+    </script>
+    <script>
+        MyGame.controls = (function() {
+            let paused = false;
+            let pauseButton = null;
+            let fullscreenButton = null;
+            let pauseOverlay = null;
+
+            function isTouchDevice() {
+                return ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
+            }
+
+            function updatePauseState() {
+                if (!pauseOverlay || !pauseButton) {
+                    return;
+                }
+                pauseOverlay.style.display = paused ? 'flex' : 'none';
+                pauseButton.textContent = paused ? 'Resume' : 'Pause';
+            }
+
+            function setPause(state) {
+                paused = state;
+                updatePauseState();
+            }
+
+            function togglePause() {
+                setPause(!paused);
+            }
+
+            function onFullscreenChange() {
+                if (!fullscreenButton) {
+                    return;
+                }
+                if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+                    fullscreenButton.textContent = 'Exit Fullscreen';
+                } else {
+                    fullscreenButton.textContent = 'Fullscreen';
+                }
+            }
+
+            function toggleFullscreen() {
+                const element = document.documentElement;
+                if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                } else {
+                    if (element.requestFullscreen) {
+                        element.requestFullscreen();
+                    } else if (element.webkitRequestFullscreen) {
+                        element.webkitRequestFullscreen();
+                    }
+                }
+            }
+
+            function resizeGame() {
+                const mobileControls = document.getElementById('mobile-controls');
+                const game = document.getElementById('game');
+                if (mobileControls) {
+                    mobileControls.style.display = isTouchDevice() || window.innerWidth < 900 ? 'flex' : 'none';
+                }
+                if (game) {
+                    game.style.width = '100vw';
+                    game.style.height = '100vh';
+                }
+            }
+
+            function initialize() {
+                pauseButton = document.getElementById('pause-button');
+                fullscreenButton = document.getElementById('fullscreen-button');
+                pauseOverlay = document.getElementById('pause-overlay');
+                if (pauseButton) {
+                    pauseButton.addEventListener('click', togglePause);
+                }
+                if (fullscreenButton) {
+                    fullscreenButton.addEventListener('click', toggleFullscreen);
+                }
+                window.addEventListener('fullscreenchange', onFullscreenChange);
+                window.addEventListener('resize', resizeGame);
+                window.addEventListener('keydown', function(event) {
+                    if (event.key === 'p' || event.key === 'P') {
+                        event.preventDefault();
+                        togglePause();
+                    }
+                });
+                resizeGame();
+                updatePauseState();
+            }
+
+            return {
+                initialize: initialize,
+                isPaused: function() { return paused; },
+                setPause: setPause,
+                togglePause: togglePause
+            };
+        }());
     </script>
     <script src = "scripts/systems/math.js"></script>
     <script src = "scripts/systems/input-keyboard.js"></script>

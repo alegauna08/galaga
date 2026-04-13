@@ -14,6 +14,7 @@ MyGame.screens['game-play'] = (function(game, input, graphics, images, sounds) {
     let particles = {};
     let sound = {};
     let ai = {};
+    let paused = false;
 
     function processInput(elapsedTime) {
         myKeyboard.update(elapsedTime);
@@ -60,7 +61,9 @@ MyGame.screens['game-play'] = (function(game, input, graphics, images, sounds) {
         //console.log(elapsedTime);
 
         processInput(elapsedTime);
-        update(elapsedTime);
+        if (!paused) {
+            update(elapsedTime);
+        }
         render();
 
         if (!cancelNextRequest) {
@@ -72,7 +75,7 @@ MyGame.screens['game-play'] = (function(game, input, graphics, images, sounds) {
         backgroundStars = { stars: [] };
 
         fighter = { lives: 3, img: images.loadFighter(), center: { x: 600, y: 1470 }, size: { width: 80, height: 80 }, dead: false, deadTimer: 0, 
-            invulnerableTimer: 1000, mobileMoveVal: 50};
+            invulnerableTimer: 1500, mobileMoveVal: 50};
 
         torpedos = { friendly: [], enemy: [], img1: images.loadTorpedo1(), img2: images.loadTorpedo2(), size: {width: 15, height: 40}, noLimit: true};
 
@@ -107,9 +110,64 @@ MyGame.screens['game-play'] = (function(game, input, graphics, images, sounds) {
             quit = true;
             endGame();
         });
-        canvas.addEventListener('click', function() { fireTorpedo(fighter, torpedos, stats, sound); });
+        canvas.addEventListener('click', function() { if (!paused) { fireTorpedo(fighter, torpedos, stats, sound); } });
 
         mobileSupport(fighter, torpedos, stats, sound);
+
+        const pauseButton = document.getElementById('pause-button');
+        const fullscreenButton = document.getElementById('fullscreen-button');
+        const pauseOverlay = document.getElementById('pause-overlay');
+
+        function updatePauseOverlay() {
+            if (pauseOverlay) {
+                pauseOverlay.style.display = paused ? 'flex' : 'none';
+            }
+            if (pauseButton) {
+                pauseButton.textContent = paused ? 'Resume' : 'Pause';
+            }
+        }
+
+        function togglePause() {
+            paused = !paused;
+            updatePauseOverlay();
+        }
+
+        function toggleFullscreen() {
+            const element = document.documentElement;
+            if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            } else {
+                if (element.requestFullscreen) {
+                    element.requestFullscreen();
+                } else if (element.webkitRequestFullscreen) {
+                    element.webkitRequestFullscreen();
+                }
+            }
+        }
+
+        if (pauseButton) {
+            pauseButton.addEventListener('click', togglePause);
+        }
+        if (fullscreenButton) {
+            fullscreenButton.addEventListener('click', toggleFullscreen);
+            document.addEventListener('fullscreenchange', function() {
+                if (document.fullscreenElement) {
+                    fullscreenButton.textContent = 'Exit Fullscreen';
+                } else {
+                    fullscreenButton.textContent = 'Fullscreen';
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'p' || event.key === 'P') {
+                togglePause();
+            }
+        });
     }
 
     function resetGame() {
@@ -119,7 +177,7 @@ MyGame.screens['game-play'] = (function(game, input, graphics, images, sounds) {
         fighter.center = { x: 600, y: 1470 };
         fighter.dead = false;
         fighter.deadTime = 0;
-        fighter.invulnerableTimer = 1000;
+        fighter.invulnerableTimer = 1500;
         torpedos.friendly = [];
         torpedos.enemy = [];
 
@@ -184,6 +242,15 @@ MyGame.screens['game-play'] = (function(game, input, graphics, images, sounds) {
         lastTimeStamp = performance.now();
         cancelNextRequest = false;
         quit = false;
+        paused = false;
+        const pauseOverlay = document.getElementById('pause-overlay');
+        const pauseButton = document.getElementById('pause-button');
+        if (pauseOverlay) {
+            pauseOverlay.style.display = 'none';
+        }
+        if (pauseButton) {
+            pauseButton.textContent = 'Pause';
+        }
         requestAnimationFrame(gameLoop);
     }
 
