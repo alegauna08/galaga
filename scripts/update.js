@@ -467,19 +467,36 @@ function updateAI(elapsedTime, ai, fighter, enemies, torpedos, stats, sound) {
 }
 
 function mobileSupport(fighter, torpedos, stats, sound) {
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-        document.getElementById("game").style.height = "130vw";
-        document.getElementById("game").style.width = "98vw";
-        document.getElementById("game").style.margin = "4vh 0 4vh 0";
-        let mobileControls = document.getElementById("mobile-controls");
-        mobileControls.style.visibility = "visible";
-        var slider = document.getElementById("mobile-movement");
+    const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
+    const isNarrow = window.innerWidth < 900;
+    if (isTouch || isNarrow) {
+        let gameContainer = document.getElementById('game');
+        let canvas = document.getElementById('id-canvas');
+        let mobileControls = document.getElementById('mobile-controls');
+        if (mobileControls) {
+            mobileControls.style.display = 'flex';
+        }
+        // Adjust canvas to fit screen better
+        let ratio = 1200 / 1600; // canvas width/height
+        let screenRatio = window.innerWidth / window.innerHeight;
+        if (screenRatio > ratio) {
+            // Screen wider than canvas ratio, fit height
+            canvas.style.width = 'auto';
+            canvas.style.height = '100vh';
+        } else {
+            // Screen taller, fit width
+            canvas.style.width = '100vw';
+            canvas.style.height = 'auto';
+        }
+        var slider = document.getElementById('mobile-movement');
         var start;
-        slider.addEventListener("touchstart", function(event) {
+        slider.addEventListener('touchstart', function(event) {
             start = event.touches[0].clientX;
+            event.preventDefault();
         });
 
-        slider.addEventListener("touchmove", function(event) {
+        slider.addEventListener('touchmove', function(event) {
+            event.preventDefault();
             var current = event.touches[0].clientX;
             var delta = current - start;
             var value = parseInt(slider.value) + delta;
@@ -492,22 +509,24 @@ function mobileSupport(fighter, torpedos, stats, sound) {
             start = current;
         });
 
-        slider.addEventListener("input", function() {
+        slider.addEventListener('input', function() {
             fighter.mobileMoveVal = slider.value;
         });
 
-        slider.addEventListener("touchend", function(event) {
+        slider.addEventListener('touchend', function(event) {
+            event.preventDefault();
             slider.value = 50;
             fighter.mobileMoveVal = 50;
         });
 
-        let fireButton = document.getElementById("mobile-fire");
-        fireButton.addEventListener("touchstart", function(event) {
+        let fireButton = document.getElementById('mobile-fire');
+        fireButton.addEventListener('touchstart', function(event) {
+            event.preventDefault();
             if (stats.currentTime > 0) {
                 fireTorpedo(fighter, torpedos, stats, sound);
             }
         });
-    } 
+    }
 }
 
 function updateFighterMobile(elapsedTime, fighter) {
