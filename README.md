@@ -1,4 +1,3 @@
-
 # Galaga en JS
 
 ## Descripción
